@@ -1,7 +1,7 @@
 name: omni_game
 description: Cross-platform game framework — "One Code, Everywhere"
 publish_to: 'none'
-version: 0.4.0+4
+version: 1.0.0+10
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -25,6 +25,8 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   # FFI 绑定生成（v0.3.0 C++ 集成时使用）
   ffigen: ^12.0.0
+  # 时间控制（TimerService 测试）
+  fake_async: ^1.3.1
 
 flutter:
   uses-material-design: true

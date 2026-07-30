@@ -47,7 +47,10 @@ void main() {
     });
 
     test('should_report_complete_when_all_matched', () {
-      final cards = List.generate(kTotalCards, (i) => CardModel(id: i, pattern: i ~/ 2, state: CardState.matched));
+      final cards = List.generate(
+        kTotalCards,
+        (i) => CardModel(id: i, pattern: i ~/ 2, state: CardState.matched),
+      );
       final board = BoardModel(cards: cards);
       expect(board.isComplete, isTrue);
       expect(board.matchedPairs, kTotalPairs);
@@ -74,6 +77,23 @@ void main() {
       board = board.replaceCard(board.cards[1].flipUp());
       expect(board.faceUpCards.length, 1);
       expect(board.faceUpCards.first.id, 1);
+    });
+
+    test('should_count_matched_pairs', () {
+      var board = BoardModel(cards: makeCards());
+      board = board.replaceCard(board.cards[0].markMatched());
+      board = board.replaceCard(board.cards[1].markMatched());
+      expect(board.matchedCount, 2);
+      expect(board.matchedPairs, 1);
+    });
+
+    test('should_not_change_matched_on_flipAllFaceUpDown', () {
+      var board = BoardModel(cards: makeCards());
+      board = board.replaceCard(board.cards[0].markMatched());
+      board = board.replaceCard(board.cards[2].flipUp());
+      final reset = board.flipAllFaceUpDown();
+      expect(reset.cards[0].isMatched, isTrue);
+      expect(reset.cards[2].isFaceDown, isTrue);
     });
   });
 }
