@@ -75,7 +75,44 @@
 
 ---
 
-### [2026-07-30] v0.2.0 — 记忆翻牌游戏 MVP
+### [2026-07-30] v0.3.0 — C++ 核心集成 + Dart FFI 全链路验证
+
+**类型**：feat
+
+**改动摘要**：
+- 实现 C++ 洗牌（Fisher-Yates + std::mt19937_64）和配对判断
+- 通过 Dart 条件导出实现平台透明：原生用 FFI，Web 用 Dart stub
+- GameController/ShuffleEngine/MatchEngine 支持 GameEngineService 依赖注入
+
+**涉及文件（新增 9 个，修改 4 个）**：
+- `native/include/omnigame/game_engine.h`：C 接口声明（shuffle/match/version）
+- `native/src/game_engine.cpp`：C++17 实现，Fisher-Yates + mt19937_64
+- `native/CMakeLists.txt`：共享库构建，hidden visibility，-Wall -Werror
+- `scripts/build_native.sh`：cmake 封装脚本
+- `lib/services/game_engine_service.dart`：条件导出入口
+- `lib/services/src/game_engine_service_ffi.dart`：FFI 实现，OMNIGAME_NATIVE_LIB 环境变量覆盖路径
+- `lib/services/src/game_engine_service_dart.dart`：纯 Dart stub（Web/测试用）
+- `lib/game/engine/shuffle_engine.dart`：注入 GameEngineService，保留 Dart fallback
+- `lib/game/engine/match_engine.dart`：注入 GameEngineService，保留 Dart fallback
+- `lib/game/controllers/game_controller.dart`：接受 engineService 参数，dispose 时清理
+- `test/services/game_engine_service_dart_test.dart`：5 tests（stub）
+- `test/services/game_engine_service_ffi_test.dart`：6 tests（C++ FFI）
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：No issues found
+- [x] `dart format --line-length 120`：已格式化
+- [x] `flutter test test/game/ test/services/`：全部通过（26 旧 + 11 新 = 37）
+- [x] `flutter build web --release`：✓ Built build/web
+- [x] C++ 符号验证：`nm -D` 确认 3 个符号正确导出
+
+**已知情况**：
+- FFI 实现仅在 Linux/Desktop/Mobile 生效，Web 自动回退到 Dart stub
+- `.so` 不入 git（已在 .gitignore），CI 需先执行 `build_native.sh`
+
+**Git 提交**：`82758d6` — feat(ffi): integrate C++ game engine via Dart FFI v0.3.0
+
+**待处理事项**：
+- [ ] 开始 v0.4.0：多平台构建矩阵验证（Web/APK/Linux CI）
 
 **类型**：feat
 
@@ -123,6 +160,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | v0.1.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 文档 + 工程脚手架全部完成，初始提交 18e43fe |
 | v0.2.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 记忆翻牌 MVP，26 测试通过，Web 构建 ✓，提交 13c541f |
+| v0.3.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | C++ FFI 全链路验证，37 测试通过，提交 82758d6 |
 | v0.2.0 | ⬜ 待开始 | - | - | MVP 游戏 |
 | v0.3.0 | ⬜ 待开始 | - | - | C++ 集成 |
 | v0.4.0 | ⬜ 待开始 | - | - | 多平台构建 |
