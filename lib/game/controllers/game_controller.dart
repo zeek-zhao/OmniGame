@@ -5,6 +5,7 @@ import 'package:omni_game/game/engine/match_engine.dart';
 import 'package:omni_game/game/engine/shuffle_engine.dart';
 import 'package:omni_game/game/models/board_model.dart';
 import 'package:omni_game/game/models/card_model.dart';
+import 'package:omni_game/services/game_engine_service.dart';
 import 'package:omni_game/services/timer_service.dart';
 
 /// 翻牌后等待配对动画的时长。
@@ -18,17 +19,20 @@ const int kPenaltyThreshold = 5;
 /// 游戏主控制器（ChangeNotifier，可被 Riverpod / Provider 包装）。
 class GameController extends ChangeNotifier {
   GameController({
+    GameEngineService? engineService,
     ShuffleEngine? shuffle,
     MatchEngine? match,
     TimerService? timer,
     Duration evaluationDelay = kEvaluationDelay,
-  })  : _shuffle = shuffle ?? ShuffleEngine(),
-        _match = match ?? const MatchEngine(),
+  })  : _engineService = engineService,
+        _shuffle = shuffle ?? ShuffleEngine(engineService: engineService),
+        _match = match ?? MatchEngine(engineService: engineService),
         _timer = timer ?? TimerService(),
         _evaluationDelay = evaluationDelay {
     _timer.ticks.listen(_onTick);
   }
 
+  final GameEngineService? _engineService;
   final ShuffleEngine _shuffle;
   final MatchEngine _match;
   final TimerService _timer;
@@ -128,6 +132,7 @@ class GameController extends ChangeNotifier {
   @override
   void dispose() {
     _timer.dispose();
+    _engineService?.dispose();
     super.dispose();
   }
 }

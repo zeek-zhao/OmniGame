@@ -1,5 +1,6 @@
 import 'package:omni_game/game/models/board_model.dart';
 import 'package:omni_game/game/models/card_model.dart';
+import 'package:omni_game/services/game_engine_service.dart';
 
 /// 配对判断结果。
 enum MatchResult {
@@ -13,9 +14,14 @@ enum MatchResult {
   sameCard,
 }
 
-/// 配对引擎，负责判断翻开的两张卡片是否匹配，并返回更新后的棋盘。
+/// 配对引擎。
+///
+/// 优先使用注入的 [GameEngineService]（C++ 实现）；
+/// 若未注入则直接比较 pattern。
 class MatchEngine {
-  const MatchEngine();
+  const MatchEngine({GameEngineService? engineService}) : _engineService = engineService;
+
+  final GameEngineService? _engineService;
 
   /// 判断 [first] 和 [second] 是否匹配，返回 ([MatchResult], 更新后的 [BoardModel])。
   (MatchResult, BoardModel) evaluate(BoardModel board, CardModel first, CardModel second) {
@@ -23,7 +29,11 @@ class MatchEngine {
       return (MatchResult.sameCard, board);
     }
 
-    if (first.pattern == second.pattern) {
+    final isMatch = _engineService != null
+        ? _engineService.checkMatch(first.pattern, second.pattern)
+        : first.pattern == second.pattern;
+
+    if (isMatch) {
       final next = board.replaceCard(first.markMatched()).replaceCard(second.markMatched());
       return (MatchResult.matched, next);
     }
