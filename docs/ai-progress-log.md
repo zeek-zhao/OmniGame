@@ -75,7 +75,54 @@
 
 ---
 
-### [2026-07-30] v0.4.0 — 多平台构建验证
+### [2026-07-30] v1.0.0 — 稳定版发布
+
+**类型**：feat
+
+**改动摘要**：
+- 补充测试：UI widget 测试（6 个）、TimerService（7 个）、GameController 扩展、BoardModel 边界
+- 安全自检通过（无硬编码密钥、C++ 边界检查、无调试输出）
+- README.md 完整重写（架构图、快速开始、平台支持、测试状态）
+- CHANGELOG.md 完整记录 v0.1.0~v1.0.0
+- 版本升至 1.0.0+10
+- 打 Tag v1.0.0
+
+**涉及文件（新增 3 个，修改 6 个）**：
+- `test/ui/screens_test.dart`：MenuScreen + GameScreen widget 测试（新增）
+- `test/services/timer_service_test.dart`：7 个 FakeAsync 测试（新增）
+- `CHANGELOG.md`：完整变更历史（新增）
+- `test/game/game_controller_test.dart`：新增 won/notifyListeners/timer 测试
+- `test/game/models_test.dart`：新增 matchedPairs/flipAllFaceUpDown 边界测试
+- `pubspec.yaml`：1.0.0+10，新增 fake_async dev_dependency
+- `README.md`：完整重写
+- `docs/ai-progress-log.md`：本文件
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：No issues found
+- [x] `dart format`：2 files changed
+- [x] `flutter test test/game/ test/services/ test/ui/`：**57/57 通过**
+- [x] `flutter build web --release`：✓ Built build/web
+
+**覆盖率（按 section 计算）**：
+| 文件 | 覆盖率 |
+| :--- | :--- |
+| game_controller.dart | 91% (53/58) |
+| shuffle_engine.dart | 93% (15/16) |
+| timer_service.dart | 100% (20/20) |
+| match_engine.dart | 87% (7/8) |
+| board_model.dart | 85% (12/14) |
+| game_engine_service_ffi.dart | 81% (30/37) |
+
+**安全自检**：
+- [x] 无硬编码密钥/Token
+- [x] C++ 边界检查（nullptr + 参数验证）
+- [x] 无 print/debugPrint 调试输出
+
+**Git**：Tag `v1.0.0`（annotated），提交 `3e45f5b`
+
+**待处理事项**：
+- [ ] push 到远程 GitHub 仓库，触发 CI/CD
+- [ ] v1.1.0：添加连连看 / 贪吃蛇游戏
 
 **类型**：feat
 
@@ -198,6 +245,7 @@
 | v0.2.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 记忆翻牌 MVP，26 测试通过，Web 构建 ✓，提交 13c541f |
 | v0.3.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | C++ FFI 全链路验证，37 测试通过，提交 82758d6 |
 | v0.4.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 多平台构建，Linux ✓ Web ✓ APK ✓，CI 更新，提交 b7d4979 |
+| v1.0.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 稳定发布，57 测试通过，Tag v1.0.0，提交 3e45f5b |
 | v0.2.0 | ⬜ 待开始 | - | - | MVP 游戏 |
 | v0.3.0 | ⬜ 待开始 | - | - | C++ 集成 |
 | v0.4.0 | ⬜ 待开始 | - | - | 多平台构建 |
