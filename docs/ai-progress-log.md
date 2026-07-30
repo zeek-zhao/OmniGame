@@ -100,7 +100,7 @@
 - [x] `dart format`：0 changed（格式已规范）
 - [x] `flutter build web --release`：✓ Built build/web
 - [x] `flutter build linux --release`：✓ Built bundle/omni_game，bundle/lib/omni_game_native.so 已打包
-- [x] `flutter build apk --release`：✓（Gradle 冷启动 ~15min，首次无缓存）
+- [x] `flutter build apk --release`：✓ app-release.apk 19MB（< 50MB 目标达成）
 
 **已知问题与解决**：
 - Gradle 文件锁冲突：多个 Docker 容器并发构建共享 `/app/android/.gradle/`
