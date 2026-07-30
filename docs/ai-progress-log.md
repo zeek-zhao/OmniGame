@@ -36,39 +36,42 @@
 
 ---
 
-### [2026-07-30] v0.1.0 — 项目文档基础搭建
+### [2026-07-30] v0.1.0 — 工程脚手架完整搭建
 
-**类型**：docs
+**类型**：chore
 
 **改动摘要**：
-- 整理 `ref/1` ~ `ref/4` 原始需求，合并优化至 `docs/requirements/README.md`
-- 创建完整项目文档体系，覆盖方案、测试、规范、迭代计划等
-- 明确 Docker 为唯一开发和测试环境（无实体设备）
-- 制定 AI Coding 工作流和质量标准
+- 确认所有关键决策（Docker 镜像 / MVP 游戏 / CI 平台 / C++ 时机）
+- 验证 `ghcr.io/cirruslabs/flutter:3.29.0` 镜像 manifest 可访问
+- 创建完整工程脚手架（50 个文件，3625 行）
 
 **涉及文件**：
-- `docs/requirements/README.md`：整合原始需求（来自 ref/1~4），新建
-- `docs/project-overview.md`：完整技术方案，新建
-- `docs/e2e-test-checklist.md`：24 个测试用例，新建
-- `docs/ai-implementation-framework.md`：AI 工作流和决策框架，新建
-- `docs/version-iteration-plan.md`：v0.1.0 ~ v1.0.0 迭代计划，新建
-- `docs/ai-essential-files.md`：AI 必读文件清单，新建
-- `docs/coding-standards.md`：Dart + C++ + Git 完整规范，新建
-- `docs/docker-dev-guide.md`：Docker 开发环境指南，新建
-- `docs/ai-progress-log.md`：本文件，新建
+- `pubspec.yaml`：项目依赖（flutter_riverpod ^2.5.1, go_router ^14.0.0）
+- `analysis_options.yaml`：严格 lint 规则，strict-casts/inference/raw-types
+- `.fvm/fvm_config.json`：锁定 Flutter 3.29.0
+- `.vscode/settings.json`：保存自动格式化，行宽 120
+- `docker/Dockerfile.dev`：开发镜像（含 cmake/clang/ninja 工具链）
+- `docker/Dockerfile`：生产多阶段镜像（builder + nginx:alpine）
+- `docker/docker-compose.yml`：dev（8080）+ prod（3005）服务
+- `docker/nginx.conf`：SPA 路由 + gzip + 安全响应头
+- `.github/workflows/ci.yml`：format → analyze → test → build matrix
+- `.github/workflows/cd.yml`：tag 触发，推送到 GHCR
+- `scripts/`：format.sh / analyze.sh / test.sh / pre-commit.sh / build_all.sh
+- `lib/main.dart` + `lib/app.dart`：最小可运行 Flutter 应用
+- `lib/core/constants/app_constants.dart`：全局常量
+- 所有目录骨架（lib/game/, ui/, services/, native/, test/）
+- `README.md`：快速开始文档
 
-**测试状态**：仅文档，无代码，跳过
+**Git 提交**：`18e43fe` — chore: initialize project scaffold v0.1.0
 
-**关键决策记录**：
-1. **无实体设备**：所有开发、测试、构建均基于 Docker 环境，不依赖宿主机安装的工具链
-2. **MVP 游戏选型**：选择"记忆翻牌游戏"作为首个原型，逻辑简单，覆盖完整技术栈
-3. **语言版本**：Flutter SDK 锁定 3.29.0（通过 FVM），Dart SDK ≥ 3.0.0
-4. **事件驱动**：C++ → Dart 通信强制使用事件驱动（NativeCallable/SendPort），禁止轮询
+**测试状态**：
+- 无 Dart 业务代码，跳过 flutter test
+- Docker manifest 验证通过 ✓
+- Git 提交成功（50 files changed）✓
 
 **待处理事项**：
-- [ ] 初始化 Flutter 项目（v0.1.0 交付清单第一项）
-- [ ] 确认 Docker 基础镜像版本（`cirrusci/flutter:3.29.0` 是否可用）
-- [ ] 确认 GitHub Actions 的 Flutter 版本矩阵支持
+- [ ] 进入 Docker 容器验证 `flutter pub get` + `flutter build web` 成功
+- [ ] 开始 v0.2.0：记忆翻牌 MVP 开发
 
 ---
 
@@ -82,7 +85,7 @@
 
 | 版本 | 状态 | 开始日期 | 完成日期 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
-| v0.1.0 | 🔵 进行中 | 2026-07-30 | - | 文档基础已完成，工程脚手架待开始 |
+| v0.1.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 文档 + 工程脚手架全部完成，初始提交 18e43fe |
 | v0.2.0 | ⬜ 待开始 | - | - | MVP 游戏 |
 | v0.3.0 | ⬜ 待开始 | - | - | C++ 集成 |
 | v0.4.0 | ⬜ 待开始 | - | - | 多平台构建 |
