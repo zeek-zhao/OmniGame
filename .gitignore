@@ -1,0 +1,32 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+pubspec.lock
+
+# FVM
+.fvm/flutter_sdk
+
+# Coverage
+coverage/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Native C++ 构建产物（v0.3.0 引入后生效）
+native/build/
+native/third_party/*/build/
+*.so
+*.dylib
+*.dll
+*.a
+
+# Docker
+docker/.env
+
+# OS
+Thumbs.db

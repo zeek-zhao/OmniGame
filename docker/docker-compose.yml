@@ -1,0 +1,51 @@
+services:
+  # ── 开发环境 ──────────────────────────────────────────────
+  # 用法：docker compose up dev
+  #       docker compose exec dev bash
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    image: omnigame-dev:latest
+    container_name: omnigame-dev
+    volumes:
+      # 挂载源码（支持宿主机编辑，容器内实时同步）
+      - ..:/app
+      # 独立缓存卷，避免 pub cache 反复下载
+      - pub-cache:/root/.pub-cache
+      # 隔离构建产物，防止宿主机平台产物污染容器
+      - dart-tool:/app/.dart_tool
+      - build-cache:/app/build
+    ports:
+      - "8080:8080"
+    environment:
+      - PUB_CACHE=/root/.pub-cache
+    stdin_open: true
+    tty: true
+    # 进入容器后手动执行：
+    #   flutter pub get
+    #   flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
+    command: /bin/bash
+
+  # ── 生产预览 ──────────────────────────────────────────────
+  # 用法：docker compose up prod
+  # 访问：http://localhost:3005
+  prod:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: omnigame:local
+    container_name: omnigame-prod
+    ports:
+      - "3005:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  pub-cache:
+  dart-tool:
+  build-cache:

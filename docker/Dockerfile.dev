@@ -1,0 +1,28 @@
+# ============================================================
+# OmniGame 开发环境镜像
+# 包含：Flutter 3.29.0 + Dart + C++ 工具链（CMake/Clang）
+# 用法：docker compose up dev
+# ============================================================
+FROM ghcr.io/cirruslabs/flutter:3.29.0
+
+# 安装 C++ 编译工具链 + 常用工具
+# （v0.3.0 引入 C++ 时需要，提前准备好环境）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cmake \
+    clang \
+    ninja-build \
+    pkg-config \
+    libgtk-3-dev \
+    vim \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# 预热 Flutter 工具（减少首次运行等待时间）
+RUN flutter precache --web --android --linux
+
+EXPOSE 8080
+
+CMD ["/bin/bash"]

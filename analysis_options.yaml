@@ -1,0 +1,31 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    missing_return: error
+    dead_code: warning
+  exclude:
+    # ffigen 自动生成文件，跳过分析
+    - lib/bindings/native_bindings.dart
+
+linter:
+  rules:
+    # 导入
+    - always_use_package_imports: true
+    - sort_pub_dependencies: true
+    # 代码风格
+    - prefer_single_quotes: true
+    - require_trailing_commas: true
+    - prefer_const_constructors: true
+    - prefer_const_declarations: true
+    - prefer_final_locals: true
+    # 质量
+    - avoid_print: true
+    - use_key_in_widget_constructors: true
+    - unnecessary_this: false
+    - cancel_subscriptions: true
+    - close_sinks: true
