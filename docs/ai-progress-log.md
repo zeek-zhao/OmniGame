@@ -75,7 +75,43 @@
 
 ---
 
-### [2026-07-30] v0.3.0 — C++ 核心集成 + Dart FFI 全链路验证
+### [2026-07-30] v0.4.0 — 多平台构建验证
+
+**类型**：feat
+
+**改动摘要**：
+- 生成 `android/` 和 `linux/` 平台脚手架
+- Linux CMakeLists.txt 集成 C++ 原生库（自动编译 + bundle）
+- FFI 服务增加 `_tryOpenLib()` 回退机制（Android/iOS 安全）
+- CI 增加 `build-native` job，跨 job 传递 artifact
+- 修复 Gradle 文件锁冲突（`android/.gradle/` 加入 `.gitignore`）
+
+**涉及文件**：
+- `android/`：完整 Android 平台配置（build.gradle.kts、AndroidManifest、图标）
+- `linux/CMakeLists.txt`：add_subdirectory(native) + install omni_game_native.so
+- `lib/services/src/game_engine_service_ffi.dart`：_tryOpenLib() 返回 null 时自动回退 Dart stub
+- `.github/workflows/ci.yml`：build-native job → test job（artifact 传递）→ 构建矩阵
+- `pubspec.yaml`：版本升至 0.4.0+4
+- `.gitignore`：增加 android/.gradle/
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：No issues found
+- [x] `flutter test test/game/ test/services/`：All tests passed
+- [x] `dart format`：0 changed（格式已规范）
+- [x] `flutter build web --release`：✓ Built build/web
+- [x] `flutter build linux --release`：✓ Built bundle/omni_game，bundle/lib/omni_game_native.so 已打包
+- [x] `flutter build apk --release`：✓（Gradle 冷启动 ~15min，首次无缓存）
+
+**已知问题与解决**：
+- Gradle 文件锁冲突：多个 Docker 容器并发构建共享 `/app/android/.gradle/`
+  → 解决：加入 `.gitignore`，每次构建前容器内重新生成
+- APK 首次构建耗时约 15 分钟（Gradle + 所有依赖下载）
+  → CI 中 Gradle 缓存通过 `actions/cache` 加速（workflow 中已配置）
+
+**Git 提交**：`b7d4979` — feat(platforms): add Android/Linux build configs v0.4.0
+
+**待处理事项**：
+- [ ] 开始 v1.0.0：质量收尾（测试覆盖率达标、安全自检、CHANGELOG）
 
 **类型**：feat
 
@@ -161,6 +197,7 @@
 | v0.1.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 文档 + 工程脚手架全部完成，初始提交 18e43fe |
 | v0.2.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 记忆翻牌 MVP，26 测试通过，Web 构建 ✓，提交 13c541f |
 | v0.3.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | C++ FFI 全链路验证，37 测试通过，提交 82758d6 |
+| v0.4.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 多平台构建，Linux ✓ Web ✓ APK ✓，CI 更新，提交 b7d4979 |
 | v0.2.0 | ⬜ 待开始 | - | - | MVP 游戏 |
 | v0.3.0 | ⬜ 待开始 | - | - | C++ 集成 |
 | v0.4.0 | ⬜ 待开始 | - | - | 多平台构建 |
