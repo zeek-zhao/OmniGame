@@ -8,6 +8,9 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
 cd "$PROJECT_ROOT"
 
+# pub get 必须与 flutter test 在同一进程/会话内，避免 pub cache 丢失
+flutter pub get
+
 echo "==> 运行单元测试..."
 flutter test --coverage
 

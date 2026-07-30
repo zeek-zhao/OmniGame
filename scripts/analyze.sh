@@ -8,6 +8,9 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
 cd "$PROJECT_ROOT"
 
+# 确保依赖已安装（与 flutter test 同一进程，避免 pub cache 丢失）
+flutter pub get
+
 echo "==> 静态分析..."
 flutter analyze --fatal-infos
 
