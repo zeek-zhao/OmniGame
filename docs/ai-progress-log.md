@@ -75,9 +75,45 @@
 
 ---
 
-<!-- 
-以下为示例记录，实际开发时在此处追加
--->
+### [2026-07-30] v0.2.0 — 记忆翻牌游戏 MVP
+
+**类型**：feat
+
+**改动摘要**：
+- 纯 Dart 实现完整游戏逻辑（无 C++），验证技术栈可行性
+- AnimatedSwitcher 替代 Matrix4 翻转（规避 Docker 镜像 vector_math 问题）
+- flutter create --platforms=web 补充缺失 web 模板文件
+
+**涉及文件（新增 12 个，修改 3 个）**：
+- `lib/game/models/card_model.dart`：CardModel（不可变，enum CardState）
+- `lib/game/models/board_model.dart`：BoardModel（4×4，完成判断）
+- `lib/game/engine/shuffle_engine.dart`：Fisher-Yates 洗牌，支持 seeded Random
+- `lib/game/engine/match_engine.dart`：MatchEngine，返回 (MatchResult, BoardModel)
+- `lib/services/timer_service.dart`：Stream-based 计时器
+- `lib/game/controllers/game_controller.dart`：ChangeNotifier，翻牌/得分/延迟判断
+- `lib/game/controllers/game_state.dart`：GamePhase 枚举
+- `lib/ui/widgets/game_card_widget.dart`：AnimatedSwitcher 卡片动画
+- `lib/ui/screens/game_screen.dart`：游戏主界面（4×4 网格 + 分数栏 + 胜利对话框）
+- `lib/ui/screens/menu_screen.dart`：主菜单
+- `lib/app.dart`：接入 MenuScreen 路由
+- `test/game/models_test.dart` / `engine_test.dart` / `game_controller_test.dart`
+
+**测试状态**：
+- [x] `dart format` 通过（1 file changed）
+- [x] `flutter analyze --fatal-infos` 通过（No issues found）
+- [x] `flutter test test/game/` 通过（26/26）
+- [x] `flutter build web --release` 通过（Built build/web，28MB）
+
+**已知问题与解决方案**：
+- `ghcr.io/cirruslabs/flutter:3.29.0` 镜像运行 `flutter test` 时存在 pub cache 会话问题
+  → 解决：`pub get` 和 `flutter test` 必须在同一容器会话（`bash -c`）内执行
+- `star_border.dart` 内部编译错误仅在独立容器运行时出现，同会话不受影响
+
+**Git 提交**：`13c541f` — feat(game): implement memory card game MVP v0.2.0
+
+**待处理事项**：
+- [ ] 启动 Docker Web 服务做实际浏览器烟测（`docker compose up prod`）
+- [ ] 开始 v0.3.0：将 ShuffleEngine 迁移至 C++，通过 FFI 暴露接口
 
 ---
 
@@ -86,6 +122,7 @@
 | 版本 | 状态 | 开始日期 | 完成日期 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
 | v0.1.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 文档 + 工程脚手架全部完成，初始提交 18e43fe |
+| v0.2.0 | ✅ 完成 | 2026-07-30 | 2026-07-30 | 记忆翻牌 MVP，26 测试通过，Web 构建 ✓，提交 13c541f |
 | v0.2.0 | ⬜ 待开始 | - | - | MVP 游戏 |
 | v0.3.0 | ⬜ 待开始 | - | - | C++ 集成 |
 | v0.4.0 | ⬜ 待开始 | - | - | 多平台构建 |
