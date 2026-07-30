@@ -1,7 +1,7 @@
 name: omni_game
 description: Cross-platform game framework — "One Code, Everywhere"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.4.0+4
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

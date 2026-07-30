@@ -25,6 +25,10 @@ native/third_party/*/build/
 *.dll
 *.a
 
+# Android Gradle 缓存（避免跨 Docker 会话的锁文件冲突）
+android/.gradle/
+android/local.properties
+
 # Docker
 docker/.env
 
