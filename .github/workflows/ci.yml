@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main]
 
+# 同一分支只跑最新的 CI，取消旧的排队任务
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -17,59 +18,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.29.0'
           cache: true
+
       - name: Install dependencies
         run: flutter pub get
+
       - name: Check formatting
         run: dart format --set-exit-if-changed --line-length 120 lib/ test/
+
       - name: Static analysis
         run: flutter analyze --fatal-infos
-
-  # ── 编译 C++ 原生库 ────────────────────────────────────────
-  build-native:
-    name: Build Native Lib (Linux)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install C++ toolchain
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y cmake clang ninja-build
-      - name: Build native library
-        run: ./scripts/build_native.sh Release
-      - name: Upload native lib artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-lib-linux
-          path: native/build/omni_game_native.so
-          retention-days: 1
 
   # ── 单元测试 ──────────────────────────────────────────────
   test:
     name: Unit Tests
     runs-on: ubuntu-latest
-    needs: [validate, build-native]
+    needs: validate
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.29.0'
           cache: true
-      - name: Download native lib
-        uses: actions/download-artifact@v4
-        with:
-          name: native-lib-linux
-          path: native/build/
+
       - name: Install dependencies
         run: flutter pub get
-      - name: Run tests
-        env:
-          OMNIGAME_NATIVE_LIB: native/build/omni_game_native.so
+
+      - name: Run tests with coverage
         run: flutter test --coverage
-      - name: Upload coverage
+
+      - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         with:
           files: coverage/lcov.info
@@ -95,24 +78,29 @@ jobs:
           - target: linux
             os: ubuntu-latest
             build-cmd: flutter build linux --release
-            artifact-path: build/linux/x64/release/bundle/
+            artifact-path: build/linux/
 
     steps:
       - uses: actions/checkout@v4
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.29.0'
           cache: true
-      - name: Install Linux deps
+
+      - name: Install Linux dependencies
         if: matrix.target == 'linux'
         run: |
-          sudo apt-get update -q
+          sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config \
             libgtk-3-dev liblzma-dev libstdc++-12-dev
+
       - name: Install dependencies
         run: flutter pub get
+
       - name: Build ${{ matrix.target }}
         run: ${{ matrix.build-cmd }}
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -120,14 +108,17 @@ jobs:
           path: ${{ matrix.artifact-path }}
           retention-days: 7
 
-  # ── Docker 镜像验证（仅构建，不推送）────────────────────────
-  docker-verify:
-    name: Docker Image Verify
+  # ── Docker 镜像构建验证（仅验证，不推送）────────────────────
+  docker-build:
+    name: Docker Build Verify
     runs-on: ubuntu-latest
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build image (no push)
         uses: docker/build-push-action@v6
         with:

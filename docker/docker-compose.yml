@@ -14,14 +14,14 @@ services:
     volumes:
       # 所有项目文件和缓存均保存在宿主机目录，避免匿名 Docker volume
       - ..:/app
-      - ../.docker/pub-cache:/home/flutter/.pub-cache
+      - ../.docker/pub-cache:/home/hostflutter/.pub-cache
       - ../.docker/dart-tool:/app/.dart_tool
       - ../.docker/build-cache:/app/build
     ports:
       - "8080:8080"
     environment:
-      - PUB_CACHE=/home/flutter/.pub-cache
-      - HOME=/home/flutter
+      - PUB_CACHE=/home/hostflutter/.pub-cache
+      - HOME=/home/hostflutter
     stdin_open: true
     tty: true
     # 进入容器后手动执行：

@@ -128,9 +128,11 @@ class _Controls extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              IconButton(onPressed: () => onDirection(SnakeDirection.left), icon: const Icon(Icons.keyboard_arrow_left)),
+              IconButton(
+                  onPressed: () => onDirection(SnakeDirection.left), icon: const Icon(Icons.keyboard_arrow_left)),
               const SizedBox(width: 32),
-              IconButton(onPressed: () => onDirection(SnakeDirection.right), icon: const Icon(Icons.keyboard_arrow_right)),
+              IconButton(
+                  onPressed: () => onDirection(SnakeDirection.right), icon: const Icon(Icons.keyboard_arrow_right)),
             ],
           ),
           IconButton(onPressed: () => onDirection(SnakeDirection.down), icon: const Icon(Icons.keyboard_arrow_down)),

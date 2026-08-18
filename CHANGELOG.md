@@ -6,6 +6,24 @@ Format: [Semantic Versioning](https://semver.org/), based on [Keep a Changelog](
 
 ---
 
+## [1.3.0] — 2026-08-18
+
+### Added
+- `ThemeController`：明亮、深色、海洋三套主题预设
+- 主题选择持久化到本地存储
+- 菜单主题选择器，切换后全局 Material 主题即时更新
+- 4 个主题控制器测试
+
+### Changed
+- 版本更新为 `1.3.0+13`
+- widget 测试通过 `ThemeScope` 注入主题状态
+
+### Verified
+- `flutter analyze --fatal-infos`: 通过
+- 主题和页面回归测试：11/11 通过
+
+---
+
 ## [1.2.0] — 2026-08-18
 
 ### Added

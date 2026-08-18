@@ -6,7 +6,9 @@
   "[dart]": {
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "Dart-Code.dart-code",
-    "editor.rulers": [120]
+    "editor.rulers": [
+      120
+    ]
   },
   "dart.lineLength": 120,
   "dart.enableSdkFormatter": true,

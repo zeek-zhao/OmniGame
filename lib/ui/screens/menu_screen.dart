@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:omni_game/core/theme/theme_controller.dart';
 import 'package:omni_game/ui/screens/game_screen.dart';
 import 'package:omni_game/ui/screens/snake_screen.dart';
 
@@ -8,8 +9,10 @@ class MenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final themeController = ThemeScope.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF6750A4),
+      backgroundColor: colorScheme.primary,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -59,6 +62,30 @@ class MenuScreen extends StatelessWidget {
                   );
                 },
                 child: const Text('贪吃蛇'),
+              ),
+              const SizedBox(height: 24),
+              DropdownButton<AppThemePreset>(
+                value: themeController.preset,
+                dropdownColor: colorScheme.surface,
+                iconEnabledColor: colorScheme.onPrimary,
+                style: TextStyle(color: colorScheme.onSurface),
+                onChanged: (preset) {
+                  if (preset != null) themeController.setPreset(preset);
+                },
+                items: AppThemePreset.values
+                    .map(
+                      (preset) => DropdownMenuItem(
+                        value: preset,
+                        child: Row(
+                          children: [
+                            Icon(preset.icon, size: 18),
+                            const SizedBox(width: 8),
+                            Text('主题：${preset.label}'),
+                          ],
+                        ),
+                      ),
+                    )
+                    .toList(),
               ),
             ],
           ),

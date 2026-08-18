@@ -19,6 +19,28 @@ docker --version      # Docker version 24.x.x
 docker compose version # Docker Compose version v2.x.x
 ```
 
+### 本地文件与权限约束
+
+- 项目源码、缓存、`.dart_tool` 和构建产物全部保存在本地项目目录。
+- Docker Compose 不再使用匿名 named volume；缓存目录位于 `.docker/`，并由 `.gitignore` 排除。
+- 开发容器默认使用宿主机 UID/GID `1000:1000`。如宿主用户不是 1000，请显式传入：
+
+```bash
+LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) \
+  docker compose -f docker/docker-compose.yml build dev
+LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) \
+  docker compose -f docker/docker-compose.yml up dev -d
+```
+
+验证容器身份和本地目录权限：
+
+```bash
+docker compose -f docker/docker-compose.yml exec dev id
+stat -c '%u:%g %n' .docker/pub-cache .docker/dart-tool .docker/build-cache
+```
+
+两者的 UID/GID 应一致，避免容器生成 root 文件。
+
 ---
 
 ## 二、项目镜像说明

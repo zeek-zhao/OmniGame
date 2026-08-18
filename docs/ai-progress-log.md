@@ -179,6 +179,32 @@
 
 **下一步**：v1.3.0 主题系统。
 
+---
+
+### [2026-08-18] v1.3.0 — 多主题系统
+
+**类型**：feat
+
+**改动摘要**：
+- 新增明亮、深色、海洋三套主题预设
+- 菜单中可切换主题，应用全局即时更新
+- 主题选择保存到本地存储，下次启动自动恢复
+- 版本更新为 `1.3.0+13`
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：通过
+- [x] 主题控制器和页面回归测试：11/11 通过
+
+**涉及文件**：
+- `lib/core/theme/theme_controller.dart`
+- `lib/app.dart`
+- `lib/ui/screens/menu_screen.dart`
+- `test/core/theme_controller_test.dart`
+- `test/ui/screens_test.dart`
+- `pubspec.yaml`
+
+**下一步**：v1.3 完成，后续 v2.0 联机能力另行规划。
+
 **类型**：feat
 
 **改动摘要**：

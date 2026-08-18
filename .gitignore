@@ -31,6 +31,7 @@ android/local.properties
 
 # Docker
 docker/.env
+.docker/
 
 # OS
 Thumbs.db
