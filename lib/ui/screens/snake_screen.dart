@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:omni_game/game/snake/snake_controller.dart';
+import 'package:omni_game/services/save_service.dart';
 
 /// 贪吃蛇游戏页面。
 class SnakeScreen extends StatefulWidget {
@@ -13,6 +14,8 @@ class SnakeScreen extends StatefulWidget {
 
 class _SnakeScreenState extends State<SnakeScreen> {
   late final SnakeController _controller;
+  final _saveService = SaveService();
+  bool _savedGameOver = false;
 
   @override
   void initState() {
@@ -31,6 +34,15 @@ class _SnakeScreenState extends State<SnakeScreen> {
 
   void _refresh() {
     if (mounted) setState(() {});
+    if (_controller.isGameOver && !_savedGameOver) {
+      _savedGameOver = true;
+      _saveService.saveBest(GameSave(mode: 'snake', score: _controller.score, elapsedSeconds: 0));
+    }
+  }
+
+  void _restart() {
+    _savedGameOver = false;
+    _controller.start();
   }
 
   @override
@@ -44,7 +56,7 @@ class _SnakeScreenState extends State<SnakeScreen> {
             child: Center(child: Text('分数 ${_controller.score}')),
           ),
           IconButton(
-            onPressed: _controller.start,
+            onPressed: _restart,
             icon: const Icon(Icons.refresh),
             tooltip: '重新开始',
           ),
@@ -57,7 +69,7 @@ class _SnakeScreenState extends State<SnakeScreen> {
           if (_controller.isGameOver)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: FilledButton(onPressed: _controller.start, child: const Text('重新开始')),
+              child: FilledButton(onPressed: _restart, child: const Text('重新开始')),
             ),
         ],
       ),

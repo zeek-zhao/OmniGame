@@ -6,6 +6,24 @@ Format: [Semantic Versioning](https://semver.org/), based on [Keep a Changelog](
 
 ---
 
+## [1.2.0] — 2026-08-18
+
+### Added
+- `SaveService`：按游戏模式保存最佳分数和用时
+- Web 使用 localStorage，原生平台使用本地偏好存储
+- 记忆翻牌和贪吃蛇结束时自动保存最佳记录
+- 6 个存档服务测试
+
+### Changed
+- 版本更新为 `1.2.0+12`
+- `SaveService` 使用惰性平台初始化，页面测试无需预先配置平台 channel
+
+### Verified
+- `flutter analyze --fatal-infos`: 通过
+- 存档与 UI 回归测试：13/13 通过
+
+---
+
 ## [1.1.0] — 2026-08-18
 
 ### Added

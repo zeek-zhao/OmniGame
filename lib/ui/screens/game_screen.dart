@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omni_game/game/controllers/game_controller.dart';
 import 'package:omni_game/game/models/board_model.dart';
+import 'package:omni_game/services/save_service.dart';
 import 'package:omni_game/ui/widgets/game_card_widget.dart';
 
 /// 游戏主界面。
@@ -13,6 +14,8 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   late final GameController _controller;
+  final _saveService = SaveService();
+  bool _victoryShown = false;
 
   @override
   void initState() {
@@ -31,9 +34,14 @@ class _GameScreenState extends State<GameScreen> {
 
   void _onStateChange() {
     if (mounted) setState(() {});
-    if (_controller.isWon) {
+    if (_controller.isWon && !_victoryShown) {
+      _victoryShown = true;
+      _saveService.saveBest(
+        GameSave(mode: 'memory', score: _controller.score, elapsedSeconds: _controller.elapsedSeconds),
+      );
       _showVictoryDialog();
     }
+    if (!_controller.isWon) _victoryShown = false;
   }
 
   void _showVictoryDialog() {
@@ -48,6 +56,7 @@ class _GameScreenState extends State<GameScreen> {
           elapsed: _controller.elapsedFormatted,
           onReplay: () {
             Navigator.of(context).pop();
+            _victoryShown = false;
             _controller.startNewGame();
           },
         ),

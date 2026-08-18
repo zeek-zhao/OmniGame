@@ -153,6 +153,32 @@
 
 **下一步**：v1.2.0 本地游戏存档。
 
+---
+
+### [2026-08-18] v1.2.0 — 本地游戏存档
+
+**类型**：feat
+
+**改动摘要**：
+- 新增 `SaveService`，按模式保存最佳分数和用时
+- 记忆翻牌胜利、贪吃蛇结束时自动保存
+- Web 和原生平台均使用本地存储，不依赖远程服务
+- 版本更新为 `1.2.0+12`
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：通过
+- [x] 存档服务测试：6/6 通过
+- [x] 存档 + UI 回归测试：13/13 通过
+
+**涉及文件**：
+- `lib/services/save_service.dart`
+- `test/services/save_service_test.dart`
+- `lib/ui/screens/game_screen.dart`
+- `lib/ui/screens/snake_screen.dart`
+- `pubspec.yaml`
+
+**下一步**：v1.3.0 主题系统。
+
 **类型**：feat
 
 **改动摘要**：

@@ -1,7 +1,7 @@
 name: omni_game
 description: Cross-platform game framework — "One Code, Everywhere"
 publish_to: 'none'
-version: 1.1.0+11
+version: 1.2.0+12
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -16,6 +16,8 @@ dependencies:
   go_router: ^14.0.0
   # FFI 辅助（calloc/malloc/arena）
   ffi: ^2.1.0
+  # 本地存档（Web 使用浏览器 localStorage，原生平台使用本地偏好存储）
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
@@ -27,6 +29,7 @@ dev_dependencies:
   ffigen: ^12.0.0
   # 时间控制（TimerService 测试）
   fake_async: ^1.3.1
+  shared_preferences_platform_interface: ^2.4.1
 
 flutter:
   uses-material-design: true
