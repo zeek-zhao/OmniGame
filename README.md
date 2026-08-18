@@ -56,14 +56,16 @@ docker compose -f docker/docker-compose.yml up prod
 | [Docker 指南](docs/docker-dev-guide.md) | 开发环境操作手册 |
 | [AI 进度记录](docs/ai-progress-log.md) | 迭代历史和变更记录 |
 
+当前验证状态：**71/71 测试通过**，`flutter analyze --fatal-infos` 通过，Web release 构建通过。
+
 ## 版本路线图
 
 | 版本 | 状态 | 目标 |
 | :--- | :--- | :--- |
-| v0.1.0 | 🔵 进行中 | 工程基础搭建 |
-| v0.2.0 | ⬜ | 记忆翻牌 MVP（纯 Dart） |
-| v0.3.0 | ⬜ | C++ 核心集成 |
-| v0.4.0 | ⬜ | 多平台构建验证 |
+| v0.1.0 | ✅ | 工程基础搭建 |
+| v0.2.0 | ✅ | 记忆翻牌 MVP（纯 Dart） |
+| v0.3.0 | ✅ | C++ 核心集成 |
+| v0.4.0 | ✅ | 多平台构建验证 |
 | v1.0.0 | ✅ | 稳定版发布 |
 | v1.1.0 | ✅ | 贪吃蛇模式 |
 | v1.2.0 | ✅ | 本地游戏存档 |
