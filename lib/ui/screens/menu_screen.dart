@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:omni_game/ui/screens/game_screen.dart';
+import 'package:omni_game/ui/screens/snake_screen.dart';
 
 /// 主菜单页面。
 class MenuScreen extends StatelessWidget {
@@ -45,6 +46,19 @@ class MenuScreen extends StatelessWidget {
                   );
                 },
                 child: const Text('开始游戏'),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(200, 56),
+                ),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => const SnakeScreen()),
+                  );
+                },
+                child: const Text('贪吃蛇'),
               ),
             ],
           ),

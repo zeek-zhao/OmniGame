@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omni_game/game/models/card_model.dart';
 
-/// 游戏卡片 Widget，支持缩放翻转动画（AnimatedSwitcher）。
+/// 游戏卡片 Widget，支持翻转动画（AnimatedSwitcher 交叉淡入淡出）。
 class GameCardWidget extends StatelessWidget {
   const GameCardWidget({
     super.key,
@@ -13,10 +13,6 @@ class GameCardWidget extends StatelessWidget {
   final CardModel card;
   final VoidCallback onTap;
   final double size;
-
-  static const _emojis = ['🎮', '🎯', '🎲', '🃏', '🎪', '🎨', '🎭', '🎬'];
-
-  String _patternEmoji(int pattern) => _emojis[pattern % _emojis.length];
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +29,7 @@ class GameCardWidget extends StatelessWidget {
 
   Widget _buildBack() {
     return _CardFace(
-      key: const ValueKey<String>('back'),
+      key: const ValueKey('back'),
       size: size,
       color: const Color(0xFF6750A4),
       child: const Icon(Icons.question_mark, color: Colors.white, size: 28),
@@ -41,16 +37,21 @@ class GameCardWidget extends StatelessWidget {
   }
 
   Widget _buildFront() {
+    final isMatched = card.isMatched;
     return _CardFace(
-      key: ValueKey<String>('front-${card.id}'),
+      key: ValueKey('front-${card.id}'),
       size: size,
-      color: card.isMatched ? const Color(0xFF2E7D32) : const Color(0xFFF5F0FF),
+      color: isMatched ? const Color(0xFF2E7D32) : const Color(0xFFF5F0FF),
       child: Text(
         _patternEmoji(card.pattern),
         style: const TextStyle(fontSize: 32),
       ),
     );
   }
+
+  static const _emojis = ['🎮', '🎯', '🎲', '🃏', '🎪', '🎨', '🎭', '🎬'];
+
+  String _patternEmoji(int pattern) => _emojis[pattern % _emojis.length];
 }
 
 class _CardFace extends StatelessWidget {
@@ -73,9 +74,7 @@ class _CardFace extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(2, 2)),
-        ],
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(2, 2))],
       ),
       alignment: Alignment.center,
       child: child,

@@ -5,6 +5,9 @@
 # ============================================================
 FROM ghcr.io/cirruslabs/flutter:3.29.0
 
+ARG LOCAL_UID=1000
+ARG LOCAL_GID=1000
+
 # 安装 C++ 编译工具链 + 常用工具
 # （v0.3.0 引入 C++ 时需要，提前准备好环境）
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -18,11 +21,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
+# Keep files created by the container owned by the host user.
+RUN groupmod --gid "${LOCAL_GID}" flutter \
+    && usermod --uid "${LOCAL_UID}" --gid "${LOCAL_GID}" flutter \
+    && mkdir -p /home/flutter/.pub-cache /app/.dart_tool /app/build \
+    && chown -R flutter:flutter /home/flutter /app
+
 WORKDIR /app
 
 # 预热 Flutter 工具（减少首次运行等待时间）
 RUN flutter precache --web --android --linux
 
 EXPOSE 8080
+
+USER flutter
 
 CMD ["/bin/bash"]

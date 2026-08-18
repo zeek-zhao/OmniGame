@@ -6,6 +6,25 @@ Format: [Semantic Versioning](https://semver.org/), based on [Keep a Changelog](
 
 ---
 
+## [1.1.0] — 2026-08-18
+
+### Added
+- `SnakeController`: 12×20 默认棋盘、移动、转向、吃食物、计分和撞墙结束
+- `SnakeScreen`: 贪吃蛇棋盘、方向控制、分数和重玩入口
+- 主菜单新增“贪吃蛇”模式入口
+- 7 个贪吃蛇核心逻辑测试
+- Docker 开发容器支持宿主机 UID/GID
+
+### Changed
+- 开发容器的 pub cache、`.dart_tool` 和 build 目录改为宿主机 `.docker/` 目录挂载
+- 版本更新为 `1.1.0+11`
+
+### Verified
+- `flutter analyze --fatal-infos`: 通过
+- 贪吃蛇单测：7/7 通过
+
+---
+
 ## [1.0.0] — 2026-07-30
 
 ### Added

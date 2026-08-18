@@ -124,6 +124,35 @@
 - [ ] push 到远程 GitHub 仓库，触发 CI/CD
 - [ ] v1.1.0：添加连连看 / 贪吃蛇游戏
 
+---
+
+### [2026-08-18] v1.1.0 — 贪吃蛇模式与本地 Docker 权限
+
+**类型**：feat / chore
+
+**改动摘要**：
+- 新增贪吃蛇游戏模式，包含移动、转向、食物、计分、撞墙结束和重玩
+- 主菜单增加贪吃蛇入口
+- Docker 开发环境改用宿主机 UID/GID，并把缓存与构建目录挂载到项目 `.docker/`
+- 版本更新为 `1.1.0+11`
+
+**测试状态**：
+- [x] `flutter analyze --fatal-infos`：通过
+- [x] `flutter test test/game/snake_controller_test.dart`：7/7 通过
+
+**涉及文件**：
+- `lib/game/snake/snake_controller.dart`
+- `lib/ui/screens/snake_screen.dart`
+- `lib/ui/screens/menu_screen.dart`
+- `test/game/snake_controller_test.dart`
+- `docker/Dockerfile.dev`
+- `docker/docker-compose.yml`
+- `lib/ui/widgets/game_card_widget.dart`：清理阻塞编译的历史残留实现
+
+**提交**：待提交
+
+**下一步**：v1.2.0 本地游戏存档。
+
 **类型**：feat
 
 **改动摘要**：
