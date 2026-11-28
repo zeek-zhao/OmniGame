@@ -48,6 +48,7 @@ docker compose -f docker/docker-compose.yml up prod
 
 | 文档 | 内容 |
 | :--- | :--- |
+| [架构设计](docs/architecture.md) | 分层结构、运行时链路、技术债基线 |
 | [完整方案](docs/project-overview.md) | 架构设计和技术选型 |
 | [编码规范](docs/coding-standards.md) | 命名规则、注释要求、禁忌事项 |
 | [AI 实现框架](docs/ai-implementation-framework.md) | AI 工作流和决策框架 |
