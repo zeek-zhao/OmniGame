@@ -35,3 +35,6 @@ docker/.env
 
 # OS
 Thumbs.db
+
+# 本地任务备忘（含敏感信息，禁止提交）
+rodo

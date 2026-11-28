@@ -2,7 +2,7 @@
 
 > **"One Code, Everywhere"** — Flutter + C++ 跨平台游戏框架
 
-[![CI](https://github.com/YOUR_USERNAME/omni_game/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/omni_game/actions/workflows/ci.yml)
+[![CI](https://github.com/zeek-zhao/OmniGame/actions/workflows/ci.yml/badge.svg)](https://github.com/zeek-zhao/OmniGame/actions/workflows/ci.yml)
 
 ## 技术栈
 
